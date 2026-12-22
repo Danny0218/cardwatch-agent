@@ -1,0 +1,50 @@
+# Explicit User Watch Rules (Deterministic Constraints)
+# Category, budget ceiling, and grading thresholds are enforced deterministically.
+# Target subject identity is verified via LLM semantic disambiguation + multimodal vision.
+
+rules:
+  - rule_id: "nba-wemby-prizm-silver-psa10"
+    category: "basketball"
+    target_subject: "Victor Wembanyama"
+    target_set_and_parallel: "2023 Panini Prizm Silver"
+    keywords_exclude:
+      - "reprint"
+      - "custom"
+      - "empty box"
+      - "sleeve only"
+    grading_companies:
+      - "PSA"
+    min_grade: 10.0
+    max_price_usd: 400.0
+    require_visual_verification: true
+    notify_channel: "console"
+
+  - rule_id: "nba-wemby-prizm-auto-highvalue"
+    category: "basketball"
+    target_subject: "Victor Wembanyama"
+    target_set_and_parallel: "2023 Panini Prizm Silver Auto"
+    keywords_exclude:
+      - "reprint"
+      - "damaged"
+    grading_companies:
+      - "PSA"
+      - "BGS"
+    min_grade: 9.5
+    max_price_usd: 1000.0
+    require_visual_verification: true
+    notify_channel: "console"
+
+  - rule_id: "pokemon-151-charizard-sir-psa10"
+    category: "pokemon"
+    target_subject: "Charizard ex"
+    target_set_and_parallel: "2023 Pokemon 151 Special Illustration Rare #199"
+    keywords_exclude:
+      - "proxy"
+      - "japanese"
+      - "reprint"
+    grading_companies:
+      - "PSA"
+    min_grade: 10.0
+    max_price_usd: 300.0
+    require_visual_verification: true
+    notify_channel: "console"

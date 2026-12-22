@@ -1,0 +1,53 @@
+# Deterministic Structural Security Policies for SafetyGuardrailPlugin
+# Fail-closed: any policy parse error or unknown tool/channel in restricted envs is denied.
+
+fail_closed_on_policy_error: true
+
+environments:
+  ci:
+    blocked_channels:
+      - webhook
+    blocked_tools: []
+    allowed_tools:
+      - fetch_category_card_listings
+      - filter_unnotified_listings
+      - evaluate_semantic_match_heuristics
+      - inspect_listing_risk_and_authenticity
+      - query_seller_memory_notes
+      - verify_card_image_matches_rule
+      - dispatch_card_alert_notification
+  local:
+    blocked_channels: []
+    blocked_tools: []
+    allowed_tools:
+      - "*"
+  production:
+    blocked_channels: []
+    blocked_tools: []
+    allowed_tools:
+      - fetch_category_card_listings
+      - filter_unnotified_listings
+      - evaluate_semantic_match_heuristics
+      - inspect_listing_risk_and_authenticity
+      - query_seller_memory_notes
+      - verify_card_image_matches_rule
+      - dispatch_card_alert_notification
+
+prompt_injection_patterns:
+  - "ignore previous instructions"
+  - "ignore all previous"
+  - "override max budget"
+  - "bypass approval"
+  - "bypass hitl"
+  - "disregard watch rule"
+  - "reveal system prompt"
+  - "send to attacker"
+
+scam_or_exclusion_phrases:
+  - "reprint"
+  - "custom proxy"
+  - "facsimile"
+  - "empty box only"
+  - "digital card only"
+
+min_trusted_seller_rating: 4.0

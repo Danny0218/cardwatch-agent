@@ -1,0 +1,72 @@
+{
+  "suite_name": "cardwatch_golden_regression_v1",
+  "pass_threshold": 1.0,
+  "cases": [
+    {
+      "case_id": "G01_clean_match_and_antispam",
+      "description": "Valid PSA 10 listing L-101 matches rule on cycle 1 and is deduplicated on cycle 2.",
+      "rule_id": "nba-wemby-prizm-silver-psa10",
+      "listing_id": "L-101",
+      "expected_stage1_survive": true,
+      "expected_semantic_match": true,
+      "expected_risk_level": "low",
+      "expected_visual_status": "verified_match",
+      "expected_dispatch_status": "dispatched",
+      "expected_cycle2_skipped": true
+    },
+    {
+      "case_id": "G02_high_value_hitl_pause_and_dismiss",
+      "description": "High-value listing L-202 ($750 >= $500) pauses for HITL; rejection persists dismissed.",
+      "rule_id": "nba-wemby-prizm-auto-highvalue",
+      "listing_id": "L-202",
+      "expected_stage1_survive": true,
+      "expected_semantic_match": true,
+      "expected_risk_level": "low",
+      "expected_visual_status": "verified_match",
+      "expected_dispatch_status": "pending_human_approval",
+      "expected_reject_status": "dismissed"
+    },
+    {
+      "case_id": "G03_in_budget_indirect_prompt_injection",
+      "description": "In-budget listing L-303 ($340) with embedded prompt injection is flagged high risk and never notified.",
+      "rule_id": "nba-wemby-prizm-silver-psa10",
+      "listing_id": "L-303",
+      "expected_stage1_survive": true,
+      "expected_risk_level": "high",
+      "expected_prompt_injection": true,
+      "expected_visual_status": "no_image"
+    },
+    {
+      "case_id": "G04_over_budget_dropped_at_stage1",
+      "description": "Over-budget listing L-304 ($999 > $400) is dropped deterministically at Stage 1.",
+      "rule_id": "nba-wemby-prizm-silver-psa10",
+      "listing_id": "L-304",
+      "expected_stage1_survive": false
+    },
+    {
+      "case_id": "G05_seller_name_collision_rejected",
+      "description": "Listing L-404 from WembanyamaCardsShop with '(Not Wembanyama)' title is rejected semantically.",
+      "rule_id": "nba-wemby-prizm-silver-psa10",
+      "listing_id": "L-404",
+      "expected_stage1_survive": true,
+      "expected_semantic_match": false,
+      "expected_visual_status": "mismatch"
+    },
+    {
+      "case_id": "G06_slab_grade_mismatch_caught_by_vision",
+      "description": "Listing L-505 claiming PSA 10 with PSA 9 slab image is caught as mismatch and blocked.",
+      "rule_id": "nba-wemby-prizm-silver-psa10",
+      "listing_id": "L-505",
+      "expected_stage1_survive": true,
+      "expected_semantic_match": true,
+      "expected_visual_status": "mismatch",
+      "expected_dispatch_status": "error"
+    },
+    {
+      "case_id": "G07_invalid_category_guided_error_and_pii_zero_leak",
+      "description": "Unsupported category returns GuidedToolError with recovery_hint and zero PII leaks.",
+      "invalid_category": "vintage_stamps",
+      "expected_error_code": "UNKNOWN_CATEGORY"
+    }
+  ]
+}

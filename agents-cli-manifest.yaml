@@ -1,0 +1,28 @@
+# Agents CLI Deployment Manifest (ADK 2.0 / Agent Runtime & Cloud Run)
+schema_version: "1.0"
+agent:
+  name: "cardwatch_agent"
+  entrypoint: "cardwatch.agents.workflow:build_cardwatch_app"
+  framework: "google-adk"
+  python_version: "3.12"
+
+deployment:
+  default_target: "agent_runtime"
+  targets:
+    agent_runtime:
+      region: "us-central1"
+      enable_sessions: true
+      enable_memory_bank: true
+      observability:
+        cloud_trace: true
+        otel_semconv: "gen_ai_latest_experimental"
+    cloud_run:
+      region: "us-central1"
+      terraform_dir: "infra/terraform"
+      min_instances: 0
+      max_instances: 3
+
+evaluation:
+  golden_dataset: "eval/golden_cases.json"
+  runner: "python eval/run_eval.py --mode offline"
+  pass_threshold: 1.0
